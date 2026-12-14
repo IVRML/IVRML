@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>交互式虚拟现实与机器学习实验室</title>
+    <style>
+        /* GitHub原生代码高亮样式覆盖 */
+        .highlight {
+            background: #f6f8fa !important;
+            color: #24292f !important;
+            border-radius: 6px !important;
+        }
+        .highlight .hll { background-color: #ffffcc }
+        .highlight .c { color: #6e7781 } /* Comment */
+        .highlight .err { color: #cf222e } /* Error */
+        .highlight .k { color: #cf222e } /* Keyword */
+        .highlight .l { color: #116329 } /* Literal */
+        .highlight .n { color: #24292f } /* Name */
+        .highlight .o { color: #cf222e } /* Operator */
+        .highlight .p { color: #24292f } /* Punctuation */
+        .highlight .ch { color: #6e7781 } /* Comment.Hashbang */
+        .highlight .cm { color: #6e7781 } /* Comment.Multiline */
+        .highlight .cp { color: #6e7781 } /* Comment.Preproc */
+        .highlight .cpf { color: #6e7781 } /* Comment.PreprocFile */
+        .highlight .c1 { color: #6e7781 } /* Comment.Single */
+        .highlight .cs { color: #6e7781 } /* Comment.Special */
+        .highlight .gd { color: #cf222e } /* Generic.Deleted */
+        .highlight .ge { font-style: italic } /* Generic.Emph */
+        .highlight .gr { color: #cf222e } /* Generic.Error */
+        .highlight .gh { color: #0550ae } /* Generic.Heading */
+        .highlight .gi { color: #116329 } /* Generic.Inserted */
+        .highlight .go { color: #6e7781 } /* Generic.Output */
+        .highlight .gp { color: #0550ae } /* Generic.Prompt */
+        .highlight .gs { font-weight: bold } /* Generic.Strong */
+        .highlight .gu { color: #0550ae } /* Generic.Subheading */
+        .highlight .gt { color: #cf222e } /* Generic.Traceback */
+        .highlight .kc { color: #cf222e } /* Keyword.Constant */
+        .highlight .kd { color: #cf222e } /* Keyword.Declaration */
+        .highlight .kn { color: #cf222e } /* Keyword.Namespace */
+        .highlight .kp { color: #cf222e } /* Keyword.Pseudo */
+        .highlight .kr { color: #cf222e } /* Keyword.Reserved */
+        .highlight .kt { color: #0550ae } /* Keyword.Type */
+        .highlight .ld { color: #116329 } /* Literal.Date */
+        .highlight .m { color: #005cc5 } /* Literal.Number */
+        .highlight .s { color: #0a3069 } /* Literal.String */
+        .highlight .na { color: #0550ae } /* Name.Attribute */
+        .highlight .nb { color: #0550ae } /* Name.Builtin */
+        .highlight .nc { color: #8250df } /* Name.Class */
+        .highlight .no { color: #0550ae } /* Name.Constant */
+        .highlight .nd { color: #8250df } /* Name.Decorator */
+        .highlight .ni { color: #24292f } /* Name.Entity */
+        .highlight .ne { color: #8250df } /* Name.Exception */
+        .highlight .nf { color: #8250df } /* Name.Function */
+        .highlight .nl { color: #24292f } /* Name.Label */
+        .highlight .nn { color: #8250df } /* Name.Namespace */
+        .highlight .nx { color: #8250df } /* Name.Other */
+        .highlight .py { color: #24292f } /* Name.Property */
+        .highlight .nt { color: #cf222e } /* Name.Tag */
+        .highlight .nv { color: #24292f } /* Name.Variable */
+        .highlight .ow { color: #cf222e } /* Operator.Word */
+        .highlight .w { color: #24292f } /* Text.Whitespace */
+        .highlight .mb { color: #005cc5 } /* Literal.Number.Bin */
+        .highlight .mf { color: #005cc5 } /* Literal.Number.Float */
+        .highlight .mh { color: #005cc5 } /* Literal.Number.Hex */
+        .highlight .mi { color: #005cc5 } /* Literal.Number.Integer */
+        .highlight .mo { color: #005cc5 } /* Literal.Number.Oct */
+        .highlight .sa { color: #0a3069 } /* Literal.String.Affix */
+        .highlight .sb { color: #0a3069 } /* Literal.String.Backtick */
+        .highlight .sc { color: #0a3069 } /* Literal.String.Char */
+        .highlight .dl { color: #0a3069 } /* Literal.String.Delimiter */
+        .highlight .sd { color: #0a3069 } /* Literal.String.Doc */
+        .highlight .s2 { color: #0a3069 } /* Literal.String.Double */
+        .highlight .se { color: #0a3069 } /* Literal.String.Escape */
+        .highlight .sh { color: #0a3069 } /* Literal.String.Heredoc */
+        .highlight .si { color: #0a3069 } /* Literal.String.Interpol */
+        .highlight .sx { color: #0a3069 } /* Literal.String.Other */
+        .highlight .sr { color: #116329 } /* Literal.String.Regex */
+        .highlight .s1 { color: #0a3069 } /* Literal.String.Single */
+        .highlight .ss { color: #005cc5 } /* Literal.String.Symbol */
+        .highlight .bp { color: #0550ae } /* Name.Builtin.Pseudo */
+        .highlight .fm { color: #8250df } /* Name.Function.Magic */
+        .highlight .vc { color: #24292f } /* Name.Variable.Class */
+        .highlight .vg { color: #24292f } /* Name.Variable.Global */
+        .highlight .vi { color: #24292f } /* Name.Variable.Instance */
+        .highlight .vm { color: #24292f } /* Name.Variable.Magic */
+        .highlight .il { color: #005cc5 } /* Literal.Number.Integer.Long */
+        .empty-code {
+            background: #f6f8fa;
+            padding: 1rem;
+            color: #6e7781;
+            border-radius: 6px;
+        }
+        </style>
+    <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #ffffff; }
+.highlight .c { color: #888 } /* Comment */
+.highlight .err { color: #F00; background-color: #FAA } /* Error */
+.highlight .k { color: #080; font-weight: bold } /* Keyword */
+.highlight .o { color: #333 } /* Operator */
+.highlight .ch { color: #888 } /* Comment.Hashbang */
+.highlight .cm { color: #888 } /* Comment.Multiline */
+.highlight .cp { color: #579 } /* Comment.Preproc */
+.highlight .cpf { color: #888 } /* Comment.PreprocFile */
+.highlight .c1 { color: #888 } /* Comment.Single */
+.highlight .cs { color: #C00; font-weight: bold } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #080; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #080; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #080; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #038; font-weight: bold } /* Keyword.Pseudo */
+.highlight .kr { color: #080; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #339; font-weight: bold } /* Keyword.Type */
+.highlight .m { color: #60E; font-weight: bold } /* Literal.Number */
+.highlight .s { background-color: #FFF0F0 } /* Literal.String */
+.highlight .na { color: #00C } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #B06; font-weight: bold } /* Name.Class */
+.highlight .no { color: #036; font-weight: bold } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #800; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #F00; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #06B; font-weight: bold } /* Name.Function */
+.highlight .nl { color: #970; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #070 } /* Name.Tag */
+.highlight .nv { color: #963 } /* Name.Variable */
+.highlight .ow { color: #000; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #60E; font-weight: bold } /* Literal.Number.Bin */
+.highlight .mf { color: #60E; font-weight: bold } /* Literal.Number.Float */
+.highlight .mh { color: #058; font-weight: bold } /* Literal.Number.Hex */
+.highlight .mi { color: #00D; font-weight: bold } /* Literal.Number.Integer */
+.highlight .mo { color: #40E; font-weight: bold } /* Literal.Number.Oct */
+.highlight .sa { background-color: #FFF0F0 } /* Literal.String.Affix */
+.highlight .sb { background-color: #FFF0F0 } /* Literal.String.Backtick */
+.highlight .sc { color: #04D } /* Literal.String.Char */
+.highlight .dl { background-color: #FFF0F0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #D42 } /* Literal.String.Doc */
+.highlight .s2 { background-color: #FFF0F0 } /* Literal.String.Double */
+.highlight .se { color: #666; font-weight: bold; background-color: #FFF0F0 } /* Literal.String.Escape */
+.highlight .sh { background-color: #FFF0F0 } /* Literal.String.Heredoc */
+.highlight .si { background-color: #EEE } /* Literal.String.Interpol */
+.highlight .sx { color: #D20; background-color: #FFF0F0 } /* Literal.String.Other */
+.highlight .sr { color: #000; background-color: #FFF0FF } /* Literal.String.Regex */
+.highlight .s1 { background-color: #FFF0F0 } /* Literal.String.Single */
+.highlight .ss { color: #A60 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06B; font-weight: bold } /* Name.Function.Magic */
+.highlight .vc { color: #369 } /* Name.Variable.Class */
+.highlight .vg { color: #D70; font-weight: bold } /* Name.Variable.Global */
+.highlight .vi { color: #33B } /* Name.Variable.Instance */
+.highlight .vm { color: #963 } /* Name.Variable.Magic */
+.highlight .il { color: #00D; font-weight: bold } /* Literal.Number.Integer.Long */</style>
+    <style>
+        :root {
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f6f8fa;
+            --color-bg-tertiary: #f0f2f5;
+            --color-text-primary: #24292f;
+            --color-text-secondary: #57606a;
+            --color-text-link: #0969da;
+            --color-border-primary: #e1e4e8;
+            --color-border-secondary: #d0d7de;
+            --color-accent: #0969da;
+            --color-hover: #f3f4f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+        
+        body {
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.5;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* GitHub顶部导航 */
+        .github-header {
+            background-color: #24292f;
+            color: white;
+            padding: 0.75rem 1rem;
+            margin: 0 -1rem 2rem -1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .github-logo {
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* 主内容容器 */
+        .main-container {
+            padding: 0 1rem 4rem;
+            background-color: var(--color-bg-secondary);
+            border-radius: 6px;
+            border: 1px solid var(--color-border-primary);
+        }
+        
+        /* 标题样式 */
+        h1 {
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-border-primary);
+            color: var(--color-text-primary);
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--color-border-primary);
+            color: var(--color-text-secondary);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin: 1.25rem 0 0.75rem;
+            color: var(--color-text-secondary);
+            padding-left: 0.5rem;
+            border-left: 3px solid var(--color-accent);
+        }
+        
+        /* 内容样式 */
+        .markdown-paragraph {
+            margin: 0.75rem 0 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .markdown-list {
+            margin: 0.75rem 0 1.5rem 2rem;
+            line-height: 1.6;
+        }
+        
+        .markdown-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* 代码块样式 */
+        .code-block {
+            margin: 1rem 0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .highlight {
+            background-color: #f6f8fa;
+            padding: 1rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        
+        /* 表格样式 */
+        .markdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .markdown-table td {
+            padding: 0.75rem;
+            border: 1px solid var(--color-border-primary);
+        }
+        
+        .table-key {
+            background-color: var(--color-bg-tertiary);
+            font-weight: 600;
+            width: 20%;
+        }
+        
+        /* 超链接样式 */
+        .markdown-link {
+            color: var(--color-text-link);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .markdown-link:hover {
+            text-decoration: underline;
+            background-color: rgba(15, 118, 253, 0.1);
+        }
+        
+        .markdown-link:active {
+            color: #0969da;
+        }
+        
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+            h2 {
+                font-size: 1.25rem;
+            }
+            h3 {
+                font-size: 1.1rem;
+            }
+            .main-container {
+                padding: 0 0.5rem 2rem;
+            }
+            .table-key {
+                width: 30%;
+            }
+        }
+        </style>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet" type="text/css">
+  </head>
+  <body>
+    <div class="main-container">
+      <h1>
+        <a href="index.html" target="_self">遥感公开数据集</a>
+      </h1>
+      <nav id="data_nav">
+        <a href="#a0">✅ 单模态数据集</a>
+        <a href="#a1">✅ 多模态数据集</a>
+      </nav>
+      <section id="a0">
+        <h2>
+          <a href="#data_nav">🚀 单模态数据集</a>
+        </h2>
+      </section>
+      <h3>
+        <a href="#data_nav">MillionAID数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>MillionAID包含超过100万张不重叠的遥感图像，覆盖农业用地、居住用地、水域等典型地表场景。数据来源于Google Earth，整合了IKONOS、WorldView和Landsat等多源传感器影像，图像尺寸跨度从110×110至31,672×31,672像素，均为RGB格式，样本量呈现长尾分布。</li>
+          <li><a href="https://opendatalab.com/OpenDataLab/Million-AID" target="_blank" class="markdown-link">https://opendatalab.com/OpenDataLab/Million-AID</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">Satlas数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>Satlas是由Allen Institute for AI发布的大规模多任务遥感图像理解数据集，包含2.9亿个标签，覆盖137个类别和七种标签模式（包括分类、目标检测、语义分割等），整合了高分辨率NAIP与中等分辨率Sentinel-2等多源遥感影像，分辨率跨度从0.5m至30m，支持全球范围的地物解译与时序分析。</li>
+          <li><a href="https://satlas.allen.ai/" target="_blank" class="markdown-link">https://satlas.allen.ai/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SpaceNet数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SpaceNet数据集是一个公开的商业卫星图像数据集，包含来自DigitalGlobe的WorldView-2和WorldView-3等多光谱成像卫星收集的图像，1500万张影像，全球第一个公开发布的高分辨率大型遥感数据集，用于目标检测、语义分割和道路网络映射等任务</li>
+          <li><a href="https://spacenet.ai/datasets/" target="_blank" class="markdown-link">https://spacenet.ai/datasets/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">fMoW数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>fMoW（Functional Map of the World）数据集是一个专为视觉识别和地理空间分析设计的遥感数据集，提供两个版本：fMoW-full（包含4波段和8波段多光谱图像的TIFF格式）和fMoW-rgb（JPEG格式的RGB图像），覆盖全球超过10万个地面目标，涵盖机场、风力农场等详细类别，支持对象检测、时空分析和环境监测等任务。其数据基于高质量卫星影像，融合多光谱信息，适用于机器学习模型训练和地理信息系统研究。</li>
+          <li><a href="https://github.com/fMoW/dataset" target="_blank" class="markdown-link">https://github.com/fMoW/dataset</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">BigEarthNet-MM数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>BigEarthNet-MM数据集专为支持深度学习在遥感图像分类与检索任务中的研究而设计。该数据集包含590,326对Sentinel-1和Sentinel-2图像块，覆盖欧洲10个国家的多样化地理区域。其数据特点包括多模态融合（光学+雷达）、高分辨率（Sentinel-2波段空间分辨率达10-60m）、多标签分类（每个图像块可能对应多个土地覆盖类别），适用于迁移学习、类不平衡学习及多模态检索等研究场景。</li>
+          <li><a href="https://bigearth.net/" target="_blank" class="markdown-link">https://bigearth.net/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SEN12MS数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SEN12MS数据集整合了Sentinel-1合成孔径雷达（SAR）图像、Sentinel-2多光谱光学图像及MODIS地表覆盖数据的三元组，分辨率达10m，覆盖全球所有有人居住的大陆及不同气象季节，共包含约180,662个256×256像素的样本。该数据集通过Google Earth Engine平台采集，支持语义分割、场景分类、地表映射等任务，尤其适用于多传感器数据融合算法的开发与验证，其多模态特性（SAR与光学结合）和分层标注体系（基于LCCS分类方案）显著提升了模型对复杂地物属性的识别能力。</li>
+          <li><a href="https://mediatum.ub.tum.de/1474000" target="_blank" class="markdown-link">https://mediatum.ub.tum.de/1474000</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">Seco数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SeCo（Seasonal Contrast）是由 ServiceNow 开发的遥感图像无监督预训练数据集，基于 Sentinel-2 卫星图像构建，包含 20 万至 100 万张全球不同地理位置的多时序影像，覆盖农业、城市、森林等场景，支持场景分类、环境变化监测等任务。其核心特点是通过季节对比（Seasonal Contrast）方法挖掘时序数据中的潜在规律，提升模型对复杂遥感场景的理解能力。</li>
+          <li><a href="https://github.com/ServiceNow/seasonal-contrast" target="_blank" class="markdown-link">https://github.com/ServiceNow/seasonal-contrast</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">fMoW-S2数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>fMoW-S2数据集基于欧洲航天局Sentinel-2卫星的时序多光谱数据构建，是fMoW主数据集的扩展版本。该数据集包含覆盖全球不同区域的712,874张训练影像、84,939张验证影像和84,966张测试影像，分辨率为10m，包含13个波段的地表反射率信息。聚焦于土地利用分类任务，对应fMoW主数据集的62个功能类别（如机场、农田、工厂等），并通过90天时间间隔的云掩膜合成影像捕捉地表变化规律。其核心特点是结合Sentinel-2的高光谱与时间序列特性，支持时序分析、环境监测等应用，同时提供与fMoW主数据集一致的元数据标注（如地理位置、类别标签）。</li>
+          <li><a href="https://github.com/fMoW/dataset" target="_blank" class="markdown-link">https://github.com/fMoW/dataset</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SSL4EO-S12数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SSL4EO-S12 是由中国科学院空天信息创新研究院联合欧洲航天局（ESA）开发的全球首个多模态、多时相遥感影像自监督学习数据集，基于 Sentinel-1（SAR）和 Sentinel-2（光学）卫星数据构建，包含覆盖全球 251,079 个地理位置的 500 万幅无标签影像，每个位置包含四个季节的时间戳（如春季、夏季、秋季、冬季），分辨率为 2640 m ×2640 m，支持多模态数据融合（SAR 双极化与光学 13 波段）和多时相分析，适用于土地覆盖分类、环境变化监测等任务。</li>
+          <li><a href="https://github.com/zhu-xlab/SSL4EO-S12" target="_blank" class="markdown-link">https://github.com/zhu-xlab/SSL4EO-S12</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SSL4EO-L数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SSL4EO-L是为Landsat系列卫星设计的第一个自监督学习地球观测数据集，包含5M图像块，是历史上最大的Landsat数据集。</li>
+          <li><a href="https://github.com/microsoft/torchgeo" target="_blank" class="markdown-link">https://github.com/microsoft/torchgeo</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">CACo数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>CACo数据集聚焦于卫星图像的变化检测与自监督学习任务。该数据集基于 Landsat 8 OLI/TIRS 和 Sentinel-2 MSI 卫星的多时相光学影像构建，包含覆盖全球 15 个国家的 10 万对多时相影像（分辨率 30 米），每对影像间隔 1-5 年，支持变化检测、环境监测等应用。</li>
+          <li><a href="https://github.com/utkarshmall13/CACo" target="_blank" class="markdown-link">https://github.com/utkarshmall13/CACo</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SAMRS数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SAMRS是由武汉大学联合澳大利亚悉尼大学开发的全球首个基于 Segment Anything Model（SAM）的大规模遥感影像分割数据集，基于Landsat 8 OLI/TIRS、Sentinel-2 MSI 等卫星的高分辨率光学影像构建，包含 105,090 张图像和 1,668,241 个实例，覆盖农业、城市、森林等典型场景，支持语义分割、实例分割、目标检测等任务。</li>
+          <li><a href="https://github.com/ViTAE-Transformer/SAMRS" target="_blank" class="markdown-link">https://github.com/ViTAE-Transformer/SAMRS</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">BigEarthNet-S2数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>BigEarthNet-S2是由德国航空航天中心等机构构建的大规模多光谱遥感数据集，包含590,326个Sentinel-2图像块，覆盖欧洲10个国家（如奥地利、比利时等），时间跨度为2017年6月至2018年5月。每个图像块通过2018年CORINE土地覆盖数据库标注了19类土地覆盖类别（如森林、农田、城市建筑等），适用于多标签分类、迁移学习等任务。数据集包含12个光谱波段，分辨率从10米到60米不等，支持多模态研究。</li>
+          <li><a href="https://bigearth.net/" target="_blank" class="markdown-link">https://bigearth.net/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">MSAR数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>MSAR-1.0（大规模多类SAR目标检测数据集），基于海丝一号和高分三号卫星数据构建，包含28,449张SAR图像切片，覆盖机场、港口等场景，标注目标包括飞机（6,368架）、油罐（12,319个）、桥梁（1,851座）和船只（39,858条），支持主流检测网络（如YOLO、Faster-RCNN）的训练与验证。数据极化方式涵盖HH、HV、VH和VV，适用于军事与民用领域的SAR目标识别研究。</li>
+          <li><a href="https://radars.ac.cn/web/data/getData" target="_blank" class="markdown-link">https://radars.ac.cn/web/data/getData</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SAR-Ship数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SAR-Ship 是高分辨率 SAR 船舶检测数据集，基于高分三号和 Sentinel-1 卫星数据构建，包含 43,819 张船舶切片，覆盖港口、岛礁、不同等级海况的海面等场景，图像分辨率包括1m、3m、5m等，极化方式为单极化，标注格式为 XML。</li>
+          <li><a href="https://github.com/CAESAR-Radi/SAR-Ship-Dataset" target="_blank" class="markdown-link">https://github.com/CAESAR-Radi/SAR-Ship-Dataset</a></li>
+        </ul>
+      </div>
+      <section id="a1">
+        <h2>
+          <a href="#data_nav">🚀 多模态数据集</a>
+        </h2>
+      </section>
+      <h3>
+        <a href="#data_nav">UCM-Caption数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>UCM-Captions是基于UCM-Merced土地利用数据集构建的遥感图像字幕数据集，包含21个类别（如飞机、海滩等），共2100张256×256像素的遥感图像，每张图像配有5个描述性标题，总计10500条标注。数据集分为训练集（1680张）、验证集和测试集（各210张），适用于图像描述生成任务。</li>
+          <li><a href="https://github.com/xiaoyuan1996/RemoteSensingCaptions" target="_blank" class="markdown-link">https://github.com/xiaoyuan1996/RemoteSensingCaptions</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSICD数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>RSICD是专为遥感图像语义理解设计的最大数据集之一，基于 Google Earth、百度地图等平台的高分辨率影像构建，包含 10921 张遥感图像及 54605 条人工标注的中文描述文本，覆盖 200 余个地物类别，支持遥感图像描述生成、跨模态检索等任务。</li>
+          <li><a href="https://github.com/201528014227051/RSICD_optimal" target="_blank" class="markdown-link">https://github.com/201528014227051/RSICD_optimal</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSITMD数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>RSITMD遥感图像-文本匹配数据集，适用于遥感多模态检索任务，具有描述物体间关系的详细说明。基于 Landsat 8、Sentinel-2 等卫星的光学影像构建，包含 21000 张多时相遥感图像及对应的文本描述，覆盖 21 类土地利用场景，支持跨模态遥感图像检索、时间序列分析等任务。</li>
+          <li><a href="https://github.com/xiaoyuan1996/AMFMN" target="_blank" class="markdown-link">https://github.com/xiaoyuan1996/AMFMN</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">DOTA数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>DOTA数据集是大规模航空影像目标检测数据集，基于高分辨率航空影像构建，包含 2806 张图像及 188282 个实例标注，覆盖 15 类目标（如飞机、车辆、船舶等），支持目标检测、实例分割等任务。</li>
+          <li><a href="https://captain-whu.github.io/DOTA/" target="_blank" class="markdown-link">https://captain-whu.github.io/DOTA/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">DIOR数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>DIOR数据集是高分辨率遥感影像目标检测数据集，基于GF-2、高分三号等卫星的光学影像构建，包含 23463 张图像及 192472 个实例标注，覆盖 20 类目标（如机场、桥梁、油罐等），支持目标检测、实例分割等任务。</li>
+          <li><a href="https://data.mendeley.com/datasets/vvrhgbr643/1" target="_blank" class="markdown-link">https://data.mendeley.com/datasets/vvrhgbr643/1</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">fMoW数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>fMoW（Functional Map of the World）数据集是一个专为视觉识别和地理空间分析设计的遥感数据集，提供两个版本：fMoW-full（包含4波段和8波段多光谱图像的TIFF格式）和fMoW-rgb（JPEG格式的RGB图像），覆盖全球超过10万个地面目标，涵盖机场、风力农场、墓地等37个详细类别，支持对象检测、时空分析和环境监测等任务。其数据基于高质量卫星影像，融合多光谱信息，适用于机器学习模型训练和地理信息系统研究。</li>
+          <li><a href="https://github.com/fMoW/dataset" target="_blank" class="markdown-link">https://github.com/fMoW/dataset</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">MillionAID数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>MillionAID包含超过100万张不重叠的遥感图像，涵盖51个场景类别，覆盖农业用地、居住用地、水域等典型地表场景。数据来源于Google Earth，整合了SPOT、IKONOS、WorldView和Landsat等多源传感器影像，分辨率范围从0.5m到153m，图像尺寸跨度从110×110至31,672×31,672像素，均为RGB格式，且样本量呈现长尾分布（每类2,000至45,000张）。</li>
+          <li><a href="https://opendatalab.com/OpenDataLab/Million-AID" target="_blank" class="markdown-link">https://opendatalab.com/OpenDataLab/Million-AID</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">UCM数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>UCM数据集是城市变化监测数据集，基于航空影像构建，包含 1000 张高分辨率图像及 21 类土地利用场景标注，支持变化检测、场景分类等任务。<a href="https://service.tib.eu/ldmservice/dataset/ucm-dataset" target="_blank" class="markdown-link">https://service.tib.eu/ldmservice/dataset/ucm-dataset</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">NWPU-RESISC45数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>NWPU-RESISC45 数据集是高分辨率遥感影像场景分类数据集，基于 Google Earth 影像构建，包含 31500 张图像及 45 类场景标注，覆盖自然、城市、农业等典型场景，支持场景分类、目标检测等任务。<a href="https://www.tensorflow.org/datasets/catalog/resisc45" target="_blank" class="markdown-link">https://www.tensorflow.org/datasets/catalog/resisc45</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">SkyScript数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>SkyScript涵盖260万图像-文本对及2.9万语义标签。其通过地理坐标关联Google Earth Engine遥感影像与OpenStreetMap语义信息，实现全球范围覆盖。数据集包含多层级对象类别、子类别及精细属性（如作物品种、道路材质等）。该数据集旨在支持遥感领域中多种多模态任务的发展，如开放词汇分类、检索、图像描述和文本到图像合成。</li>
+          <li><a href="https://github.com/wangzhecheng/SkyScrip" target="_blank" class="markdown-link">https://github.com/wangzhecheng/SkyScrip</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RS5M数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>RS5M 是由中国科学院空天信息创新研究院开发的 5 百万级遥感影像数据集，基于高分系列卫星、Sentinel-2 等卫星的光学影像构建，包含 500 万张图像及 100 类场景标注，覆盖自然、城市、农业等典型场景，支持场景分类、变化检测等任务。<a href="http://www.cas.cn/" target="_blank" class="markdown-link">http://www.cas.cn/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">NWPU-Caption数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>NWPU-Caption是遥感影像-文本跨模态数据集，基于高分系列卫星和Google Earth影像构建，包含12类土地利用场景的15000张遥感图像，每张图像配有10个中英文描述文本，可用于图像描述、图像检索、跨模态融合等相关研究。</li>
+          <li><a href="https://github.com/HaiyanHuang98/NWPU-Captions" target="_blank" class="markdown-link">https://github.com/HaiyanHuang98/NWPU-Captions</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSVQA-LR数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>RSVQA-LR 数据集基于Landsat 8等卫星的光学影像构建，包含低分辨率图像及对应的英文问答对，覆盖土地覆盖、地物类型等问题，支持遥感视觉问答、跨模态推理等任务。</li>
+          <li><a href="https://huggingface.co/datasets/exibings/rsvqa-lr" target="_blank" class="markdown-link">https://huggingface.co/datasets/exibings/rsvqa-lr</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSVQA-HR数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>RSVQA-HR数据集基于Sentinel-2等卫星的光学影像构建，包含高分辨率图像及对应的英文问答对，覆盖土地覆盖、地物类型等问题，支持遥感视觉问答、跨模态推理等任务。</li>
+          <li><a href="https://huggingface.co/datasets/exibings/rsvqa-hr" target="_blank" class="markdown-link">https://huggingface.co/datasets/exibings/rsvqa-hr</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSIVQA数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>RSIVQA数据集包含图像及图像-问题-答案三元组，覆盖场景分类、目标检测等任务，支持遥感视觉问答、跨模态推理等任务。</li>
+          <li><a href="https://github.com/spectralpublic/RSIVQA" target="_blank" class="markdown-link">https://github.com/spectralpublic/RSIVQA</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">FloodNet数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>FloodNet 是一个用于洪水检测的遥感影像数据集，由 ETCI 2021 Flood Detection 提供，包含 1578 张洪水相关遥感影像，可用于训练洪水检测模型等。</li>
+          <li><a href="https://deepai.org/publication/floodnet-a-high-resolution-aerial-imagery-dataset-for-post-flood-scene-understanding" target="_blank" class="markdown-link">https://deepai.org/publication/floodnet-a-high-resolution-aerial-imagery-dataset-for-post-flood-scene-understanding</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">FAIR1M数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>FAIR1M 是大规模遥感目标检测数据集，基于高分系列卫星和 Google Earth影像构建，包含15,000张高分辨率（0.3m-0.8m）图像及 1,000,000 个实例标注，覆盖船舶、车辆、飞机等5大类 37个子类目标，支持目标检测、实例分割等任务。</li>
+          <li><a href="https://huggingface.co/datasets/blanchon/FAIR1M" target="_blank" class="markdown-link">https://huggingface.co/datasets/blanchon/FAIR1M</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSVG数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>基于高分系列卫星和 Google Earth 影像构建，包含高分辨率图像及对应的自然语言描述和目标定位标注，覆盖机场、港口、农田等场景，支持视觉定位、跨模态检索等任务。</li>
+          <li><a href="https://github.com/ZhanYang-nwpu/RSVG-pytorch" target="_blank" class="markdown-link">https://github.com/ZhanYang-nwpu/RSVG-pytorch</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">DIOR-RSVG数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>基于 DIOR 数据集构建，包含高分辨率图像及对应的自然语言描述和目标定位标注，覆盖机场、桥梁、油罐等目标，支持视觉定位、跨模态检索等任务。</li>
+          <li><a href="https://github.com/ZhanYang-nwpu/RSVG-pytorch" target="_blank" class="markdown-link">https://github.com/ZhanYang-nwpu/RSVG-pytorch</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">RSICap数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>基于 DOTA 目标检测数据集构建，包含 2,585 张高分辨率图像及对应的中文描述文本，覆盖场景描述、物体属性、空间关系等信息，支持遥感图像描述生成、跨模态检索等任务。</li>
+          <li><a href="https://www.alibabacloud.com/" target="_blank" class="markdown-link">https://www.alibabacloud.com/</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">LHRS-Align数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>LHRS-Align数据集是一个大规模、高语义丰富度和特征多样性的遥感图像-文本对齐集合。该数据集整合了OpenStreetMap 的志愿地理信息 (VGI) 与Google Earth的遥感图像，涵盖了115万组高质量的遥感图像-文本对。</li>
+          <li><a href="https://github.com/NJU-LHRS/LHRS-Bot" target="_blank" class="markdown-link">https://github.com/NJU-LHRS/LHRS-Bot</a></li>
+        </ul>
+      </div>
+      <h3>
+        <a href="#data_nav">LHRS-Instruct数据集</a>
+      </h3>
+      <div>
+        <ul class="markdown-list">
+          <li>LHRS-Instruct 面向遥感领域多模态指令跟随需求，将一系列开源遥感数据集重新组织为多任务指令数据集，并借助 GPT-4 生成复杂指令数据。</li>
+          <li><a href="https://github.com/NJU-LHRS/LHRS-Bot" target="_blank" class="markdown-link">https://github.com/NJU-LHRS/LHRS-Bot</a></li>
+        </ul>
+      </div>
+      <hr>
+      <div id="tail" style="text-align: center; margin: 2rem auto 0;">
+        <div style="color: #aaa; font-size: 15px; margin-top: 10px;">Copyright © IVR Lab</div>
+        <div style="color: #aaa; font-size: 15px; margin: 10px 0;">Latest updated: 2026-02-09 21:40</div>
+      </div>
+    </div>
+  </body>
+</html>
